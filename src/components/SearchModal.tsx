@@ -24,6 +24,9 @@ export function useSearch(q: string, scope: 'all' | 'notes' = 'all'): SearchHit[
     for (const [date, text] of Object.entries(s.notes)) {
       if (has(text)) hits.push({ kind: '자유 노트', title: mdDow(date), sub: snippet(text, term), open: () => go(`daily/${date}`), sort: date });
     }
+    for (const [date, entry] of Object.entries(s.diary)) {
+      if (has(entry.text)) hits.push({ kind: '일기', title: mdDow(date), sub: snippet(entry.text, term), open: () => go(`diary/${date}`), sort: date });
+    }
     for (const [key, r] of Object.entries(s.reviews)) {
       const txt = r.answers.join('\n');
       if (has(txt)) {
@@ -113,7 +116,7 @@ function Inner() {
         <Search />
         <input
           data-autofocus
-          placeholder="업무, 일정, 노트, 목표, 프로젝트 검색"
+          placeholder="업무, 일정, 노트, 일기, 목표, 프로젝트 검색"
           value={q}
           onChange={(e) => {
             setQ(e.target.value);

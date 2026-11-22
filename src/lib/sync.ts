@@ -84,7 +84,7 @@ function saveMeta() {
   }
 }
 
-const SLICES = ['tasks', 'events', 'goals', 'projects', 'directions', 'notes', 'compass', 'reviews', 'mos', 'inbox', 'routines', 'routineChecks', 'settings'] as const;
+const SLICES = ['tasks', 'events', 'goals', 'projects', 'directions', 'notes', 'compass', 'reviews', 'mos', 'inbox', 'routines', 'routineChecks', 'diary', 'settings'] as const;
 
 function schedulePush(delay = 1200) {
   if (!eng) return;

@@ -20,7 +20,7 @@ export function NotesPage() {
   );
   return (
     <div className="page narrow">
-      <PageHead eyebrow="Notes" title="노트 검색" desc="자유 노트, 업무 메모, Review, 목표 기록에서 지난 생각을 찾습니다." />
+      <PageHead eyebrow="Notes" title="노트 검색" desc="자유 노트, 일기, 업무 메모, Review, 목표 기록에서 지난 생각을 찾습니다." />
       <div className="card" style={{ padding: 0, marginBottom: 16 }}>
         <div className="search-box" style={{ borderBottom: q ? '1px solid var(--line)' : 0 }}>
           <Search />

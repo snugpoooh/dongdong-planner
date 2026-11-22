@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type {
   CompassWeek,
+  DiaryEntry,
   Goal,
   InboxItem,
   MosContent,
@@ -70,6 +71,7 @@ export function initialData(): PlannerData {
     inbox: [],
     routines: [],
     routineChecks: {},
+    diary: {},
     settings: { ...DEFAULT_SETTINGS },
   };
 }
@@ -190,6 +192,8 @@ interface Actions {
   deleteRoutine: (id: string) => void;
   moveRoutine: (id: string, dir: -1 | 1) => void;
   setRoutineMark: (date: string, id: string, mark: RoutineMark | null) => void;
+  // diary
+  setDiary: (date: string, patch: Partial<Pick<DiaryEntry, 'text' | 'mood'>>) => void;
   // settings
   updateSettings: (patch: Partial<Settings>) => void;
   // trash
@@ -465,6 +469,16 @@ export const useStore = create<Store>()(
           if (mark) next[key] = mark;
           else delete next[key];
           return { routineChecks: next };
+        }),
+
+      setDiary: (date, patch) =>
+        set((s) => {
+          const prev = s.diary[date] ?? { text: '', mood: null, updatedAt: '' };
+          const entry: DiaryEntry = { ...prev, ...patch, updatedAt: nowIso() };
+          const diary = { ...s.diary };
+          if (!entry.text.trim() && !entry.mood) delete diary[date];
+          else diary[date] = entry;
+          return { diary };
         }),
 
       updateSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),

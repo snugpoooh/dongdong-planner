@@ -28,6 +28,7 @@ npm run preview    # 빌드 결과 확인 (http://localhost:4173)
 | **Monthly** | 달력/목록 전환, 칸에 일정과 업무 수, 날짜 숫자 → Daily, 칸·+ → 그날 계획 확인과 추가. 이달의 방향, 중요한 목표(결과 기록), 주요업무, 연결된 일정 |
 | **Yearly** | 한눈에 보는 한 해(지나온 날/오늘/남은 날/공휴일, 모바일은 점 그리드), 올해의 방향, 연간 목표(진행 단계 · 변화 기록), 주요업무, 연결된 일정 |
 | **루틴** | 요일·시간을 정한 반복 습관이 Daily의 ‘오늘의 루틴’과 Daily·Weekly 24시간 시간표에 자동으로 들어감. 체크/건너뛰기, 연속 일수. 루틴 페이지: 오늘·이번 주·기간 달성률, 날짜별·요일별 달성률 차트, 루틴별 달성률·현재/최장 연속·누적, 월간 기록표. Review에 기간별 루틴 달성 |
+| **일기** | 날짜별로 그날의 기분(아주 좋음·좋음·보통·별로·힘듦)과 일기를 자동 저장. 날짜 이동·날짜 선택, 그날 Daily로 가기, 달별 일기 목록과 기분 집계. ⌘K 검색·노트 검색에서 찾기 |
 | **이어가기** | 끝내지 못한 목표는 자동으로 넘어가지 않음. ‘지난달/지난해 목표 이어가기’에서 직접 골라 이어감 |
 | **연동** | 업무 하나가 일/주/월/연 화면과 프로젝트·목표에 함께 보임 — 옮겨 적기 없음 |
 | **Weekly Compass** | 자기계발(신체·사회/감정·정신·영적) + 역할별 Big Rock, 지난주 복사, 이번 주 Daily 열기, 주간 업무, 일간 배정 업무, 연결된 일정 |
@@ -67,7 +68,7 @@ npm run dev
 ```
 src/
   store/      types.ts(데이터 모델) · store.ts(zustand + localStorage) · selectors.ts(일/주/월/연 투영) · ui.ts
-  pages/      Daily · Weekly · Monthly · Yearly · Routines · Compass · Mos · Projects · Delegation · Review · Notes · Trash · Settings
+  pages/      Daily · Weekly · Monthly · Yearly · Routines · Diary · Compass · Mos · Projects · Delegation · Review · Notes · Trash · Settings
   components/ Shell · TaskModal · StatusModal · EventModal · Timeline · PlanCards · GoalModal · DayModal · InboxModal · SearchModal · TriageModal · Print
   lib/        date · holidays · router · hooks · reminders · sample · supabase · sync · merge · routines
 public/       manifest.webmanifest · sw.js · icons/

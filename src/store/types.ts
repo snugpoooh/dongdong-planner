@@ -219,6 +219,16 @@ export interface Routine {
 /** 'done' = 했음, 'skipped' = 건너뜀 (쉬는 날, 달성률에서 제외). No entry = 안 함. */
 export type RoutineMark = 'done' | 'skipped';
 
+/** 그날의 기분 (일기). */
+export type DiaryMood = 'great' | 'good' | 'okay' | 'low' | 'bad';
+
+/** One diary entry per day. An entry with no text and no mood is removed. */
+export interface DiaryEntry {
+  text: string;
+  mood: DiaryMood | null;
+  updatedAt: string;
+}
+
 export interface PlannerData {
   tasks: Task[];
   events: PlanEvent[];
@@ -232,5 +242,6 @@ export interface PlannerData {
   inbox: InboxItem[];
   routines: Routine[];
   routineChecks: Record<string, RoutineMark>; // `${date}|${routineId}`
+  diary: Record<DateKey, DiaryEntry>; // 일기
   settings: Settings;
 }

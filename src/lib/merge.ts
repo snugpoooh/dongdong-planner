@@ -66,6 +66,7 @@ export function mergePlanner(base: PlannerData, local: PlannerData, remote: Plan
     compass: mergeRecord(base.compass ?? {}, local.compass ?? {}, remote.compass ?? {}),
     reviews: mergeRecord(base.reviews ?? {}, local.reviews ?? {}, remote.reviews ?? {}),
     mos: mergeRecord(base.mos ?? {}, local.mos ?? {}, remote.mos ?? {}),
+    diary: mergeRecord(base.diary ?? {}, local.diary ?? {}, remote.diary ?? {}),
     settings: same(local.settings, base.settings) ? remote.settings : local.settings,
   };
 }
@@ -82,6 +83,7 @@ export function isEmptyPlanner(d: PlannerData): boolean {
     !Object.keys(d.compass ?? {}).length &&
     !Object.keys(d.reviews ?? {}).length &&
     !Object.keys(d.mos ?? {}).length &&
+    !Object.keys(d.diary ?? {}).length &&
     !Object.values(d.directions ?? {}).some((v) => v?.trim())
   );
 }

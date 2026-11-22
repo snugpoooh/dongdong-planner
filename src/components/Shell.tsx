@@ -1,5 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import {
+  BookHeart,
   Briefcase,
   CalendarDays,
   CalendarRange,
@@ -57,6 +58,7 @@ const SECTIONS: { title: string; items: NavDef[] }[] = [
       { route: 'monthly', label: 'Monthly', icon: <Calendar />, path: () => `monthly/${todayKey().slice(0, 7)}` },
       { route: 'yearly', label: 'Yearly', icon: <CalendarDays />, path: () => `yearly/${todayKey().slice(0, 4)}` },
       { route: 'routines', label: '루틴', icon: <Repeat />, path: () => 'routines' },
+      { route: 'diary', label: '일기', icon: <BookHeart />, path: () => `diary/${todayKey()}` },
     ],
   },
   {
@@ -78,6 +80,7 @@ export const ROUTE_LABEL: Record<RouteName, [string, string]> = {
   monthly: ['Planner', 'Monthly'],
   yearly: ['Planner', 'Yearly'],
   routines: ['Planner', '루틴'],
+  diary: ['Planner', '일기'],
   projects: ['Workspace', '프로젝트'],
   delegation: ['Workspace', '위임한 일'],
   review: ['Workspace', 'Review'],
@@ -224,7 +227,7 @@ export function defaultPrint(name: RouteName, params: string[]) {
       return { kind: 'yearly' as const, start: `${y}-01-01`, end: `${y}-01-01`, stage: 'setup' as const };
     }
     default: {
-      const d = name === 'daily' && params[0] ? params[0] : today;
+      const d = (name === 'daily' || name === 'diary') && params[0] ? params[0] : today;
       return { kind: 'daily' as const, start: d, end: addDays(d, 0), stage: 'setup' as const };
     }
   }

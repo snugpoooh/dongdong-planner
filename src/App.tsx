@@ -11,6 +11,7 @@ import { DayModal } from './components/DayModal';
 import { RoutineModal } from './components/RoutineModal';
 import { GcalModal, useGcalAutoRefresh } from './components/GcalBits';
 import { RoutinesPage } from './pages/Routines';
+import { DiaryPage } from './pages/Diary';
 import { PrintModal, PrintRoot } from './components/Print';
 import { DailyPage } from './pages/Daily';
 import { WeeklyPage } from './pages/Weekly';
@@ -47,6 +48,8 @@ function Page() {
       return <YearlyPage year={isYear(p[0]) ? p[0] : today.slice(0, 4)} />;
     case 'routines':
       return <RoutinesPage />;
+    case 'diary':
+      return <DiaryPage date={isDate(p[0]) ? p[0] : today} />;
     case 'compass':
       return <CompassPage week={weekStart(isDate(p[0]) ? p[0] : today)} />;
     case 'mos':

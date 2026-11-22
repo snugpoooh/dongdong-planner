@@ -6,6 +6,7 @@ export type RouteName =
   | 'monthly'
   | 'yearly'
   | 'routines'
+  | 'diary'
   | 'compass'
   | 'mos'
   | 'projects'
@@ -27,6 +28,7 @@ const NAMES: RouteName[] = [
   'monthly',
   'yearly',
   'routines',
+  'diary',
   'compass',
   'mos',
   'projects',
