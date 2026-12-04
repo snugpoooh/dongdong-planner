@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, Briefcase, ChevronDown, ChevronRight, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, Briefcase, ChevronDown, Plus, Trash2 } from 'lucide-react';
 import { Card, Modal, ModalHead, PageHead, Seg } from '../components/ui';
 import { TaskRow, TrackBadge, useTrackName } from '../components/tasks';
 import { useStore } from '../store/store';
@@ -59,7 +59,7 @@ export function ProjectsPage() {
           <Seg value={filter} onChange={setFilter} options={[{ value: 'all', label: '전체' }, ...tracks.map((t) => ({ value: t.id, label: t.name }))]} />
         </div>
       )}
-      <div className="stack">
+      <div className={sections ? 'proj-cats' : 'stack'}>
         {projects.length === 0 && (
           <Card>
             <div className="empty">여러 개의 할 일을 마쳐야 완성되는 일을 프로젝트로 묶어보세요.</div>
@@ -72,21 +72,50 @@ export function ProjectsPage() {
               .filter((sec) => filter === 'all' || sec.items.length > 0)
               .map((sec) => {
               const open = !collapsed.has(sec.id);
+              const tasksOf = (id: string) => tasksAll.filter((t) => !t.deletedAt && t.projectId === id);
+              const prog = progressOf(sec.items.flatMap((p) => tasksOf(p.id)));
+              const bodyId = `proj-cat-${sec.id || 'none'}`;
               return (
-                <section key={sec.id || 'none'} className="proj-cat">
-                  <div className="proj-cat-head">
-                    <button className="proj-cat-toggle" aria-expanded={open} onClick={() => toggle(sec.id)}>
-                      {open ? <ChevronDown /> : <ChevronRight />}
-                      <span className="proj-cat-name">{sec.name}</span>
-                      <span className="proj-cat-count">{sec.items.length}</span>
+                <section key={sec.id || 'none'} className={`proj-cat${open ? '' : ' closed'}${sec.id ? '' : ' uncategorized'}`}>
+                  <header className="proj-cat-side">
+                    <button className="proj-cat-toggle" aria-expanded={open} aria-controls={bodyId} onClick={() => toggle(sec.id)}>
+                      <ChevronDown className="proj-cat-chev" aria-hidden />
+                      <h2 className="proj-cat-name">{sec.name}</h2>
                     </button>
+                    <div className="proj-cat-meta">
+                      <span>프로젝트 {sec.items.length}개</span>
+                      {prog.total > 0 && <span>업무 {prog.done}/{prog.total} · {prog.pct}%</span>}
+                    </div>
+                    {prog.total > 0 && (
+                      <div className="proj-cat-bar" aria-hidden>
+                        <div style={{ width: `${prog.pct}%` }} />
+                      </div>
+                    )}
                     {sec.id && (
-                      <button className="icon-btn soft" aria-label={`${sec.name}에 프로젝트 추가`} onClick={() => setEditing(`__new:${sec.id}`)}>
-                        <Plus />
+                      <button className="proj-cat-add" onClick={() => setEditing(`__new:${sec.id}`)}>
+                        <Plus aria-hidden /> 프로젝트 추가
                       </button>
                     )}
+                  </header>
+                  <div className="proj-cat-body" id={bodyId}>
+                    {sec.items.length === 0 ? (
+                      <div className="proj-cat-empty">아직 프로젝트가 없습니다.</div>
+                    ) : open ? (
+                      <div className="stack">{sec.items.map(card)}</div>
+                    ) : (
+                      <ul className="proj-cat-mini">
+                        {sec.items.map((p) => (
+                          <li key={p.id}>
+                            <button onClick={() => go(`projects/${p.id}`)}>
+                              <span className="proj-cat-mini-title">{p.title}</span>
+                              <Deadline p={p} />
+                              <span className="proj-cat-mini-pct">{progressOf(tasksOf(p.id)).pct}%</span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
-                  {open && (sec.items.length === 0 ? <div className="group-empty">이 카테고리에 프로젝트가 없습니다.</div> : <div className="stack">{sec.items.map(card)}</div>)}
                 </section>
               );
             })}

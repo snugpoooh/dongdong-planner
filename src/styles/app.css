@@ -3427,42 +3427,198 @@ mark {
   }
 }
 
-/* 프로젝트 카테고리 묶음 */
-.proj-cat + .proj-cat {
-  margin-top: 6px;
-}
-.proj-cat-head {
+/* 프로젝트 카테고리: 종이 플래너의 인덱스 탭처럼 왼쪽 열에 분류를 둔다 */
+.proj-cats {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 0 10px;
+  flex-direction: column;
+}
+.proj-cat {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  column-gap: 36px;
+  padding: 30px 0 34px;
+  border-top: 1px solid var(--line);
+}
+.proj-cat:first-child {
+  padding-top: 6px;
+  border-top: 0;
+}
+.proj-cat-side {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
 }
 .proj-cat-toggle {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 6px 4px 0;
+  margin-left: -24px;
+  padding: 2px 6px 2px 2px;
+  border-radius: var(--radius-sm);
   color: var(--ink);
-  border-radius: 6px;
+  text-align: left;
 }
-.proj-cat-toggle svg {
+.proj-cat-toggle:hover .proj-cat-chev {
+  color: var(--ink-2);
+}
+.proj-cat-toggle:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+.proj-cat-chev {
+  flex: none;
   width: 16px;
   height: 16px;
-  color: var(--ink-3);
+  color: var(--ink-4);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s;
+}
+.proj-cat.closed .proj-cat-chev {
+  transform: rotate(-90deg);
 }
 .proj-cat-name {
+  margin: 0;
   font-family: var(--font-serif);
-  font-size: calc(17px * var(--font-scale));
+  font-size: calc(23px * var(--font-scale));
   font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
 }
-.proj-cat-count {
-  font-size: calc(11.5px * var(--font-scale));
-  font-weight: 700;
+.proj-cat.uncategorized .proj-cat-name {
   color: var(--ink-3);
-  background: var(--field);
-  border-radius: 999px;
-  padding: 1px 8px;
+  font-weight: 600;
 }
-.proj-cat-head .icon-btn {
-  margin-left: auto;
+.proj-cat-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: calc(12px * var(--font-scale));
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.proj-cat-bar {
+  width: 100%;
+  max-width: 160px;
+  height: 3px;
+  margin: 4px 0 2px;
+  border-radius: 2px;
+  background: var(--field-strong);
+  overflow: hidden;
+}
+.proj-cat-bar > div {
+  height: 100%;
+  background: var(--sepia);
+  border-radius: inherit;
+}
+.proj-cat-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0 0 -6px;
+  padding: 4px 8px 4px 6px;
+  border-radius: var(--radius-sm);
+  font-size: calc(12.5px * var(--font-scale));
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.proj-cat-add svg {
+  width: 14px;
+  height: 14px;
+}
+.proj-cat-add:hover {
+  background: var(--field);
+  color: var(--ink);
+}
+.proj-cat-add:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 1px;
+}
+.proj-cat-body {
+  min-width: 0;
+}
+.proj-cat-empty {
+  padding: 14px 0;
+  font-size: calc(13px * var(--font-scale));
+  color: var(--ink-3);
+}
+.proj-cat-mini {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.proj-cat-mini li {
+  border-bottom: 1px solid var(--rule);
+}
+.proj-cat-mini button {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  width: 100%;
+  padding: 11px 4px;
+  text-align: left;
+  color: var(--ink);
+}
+.proj-cat-mini button:hover {
+  background: var(--card-2);
+}
+.proj-cat-mini button:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: -2px;
+}
+.proj-cat-mini-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.proj-cat-mini-pct {
+  min-width: 3.2em;
+  text-align: right;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 900px) {
+  .proj-cat {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+    padding: 24px 0 26px;
+  }
+  .proj-cat-side {
+    position: static;
+    padding-top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 4px;
+  }
+  .proj-cat-toggle {
+    margin-left: -4px;
+  }
+  .proj-cat-meta {
+    grid-column: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 10px;
+  }
+  .proj-cat-bar {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+  .proj-cat-add {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+  .proj-cat-mini .small {
+    display: none;
+  }
 }
