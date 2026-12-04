@@ -198,6 +198,7 @@ export interface Settings {
   reviewReminders: boolean;
   dismissedReminders: string[];
   calendars: GCalendar[];
+  fontScale: number; // 글자 크기 배율 (1 = 기본)
 }
 
 /** A habit repeated on chosen weekdays; it shows up in each matching day automatically. */

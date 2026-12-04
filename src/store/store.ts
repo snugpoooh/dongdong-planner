@@ -27,6 +27,7 @@ const LEGACY_STORAGE_KEY = 'folio-planner-v1';
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: 'auto',
+  fontScale: 1,
   autoLightFrom: 7,
   autoLightTo: 19,
   tracks: [

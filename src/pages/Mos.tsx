@@ -267,7 +267,7 @@ function VersionView({ content }: { content: MosContent }) {
   const list = (items: OutlineItem[]) =>
     items.length ? (
       items.map((it) => (
-        <div key={it.id} style={{ paddingLeft: it.level * 18, fontSize: 13, padding: '2px 0 2px ' + it.level * 18 + 'px' }}>
+        <div key={it.id} style={{ paddingLeft: it.level * 18, fontSize: 'calc(13px * var(--font-scale))', padding: '2px 0 2px ' + it.level * 18 + 'px' }}>
           • {it.text}
         </div>
       ))

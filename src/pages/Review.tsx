@@ -171,14 +171,14 @@ function LookBack({ type, period }: { type: ReviewType; period: string }) {
         </button>
       }
     >
-      <div style={{ fontWeight: 800, fontSize: 13.5 }}>{M ? '이달의 방향' : '올해의 방향'}</div>
+      <div style={{ fontWeight: 800, fontSize: 'calc(13.5px * var(--font-scale))' }}>{M ? '이달의 방향' : '올해의 방향'}</div>
       <div className="small" style={{ color: 'var(--ink-2)', whiteSpace: 'pre-wrap', margin: '2px 0 4px' }}>
         {direction || '작성한 방향이 없습니다.'}
       </div>
       {!M && goals.length === 0 && <div className="small" style={{ color: 'var(--ink-2)' }}>이 기간에 작성한 목표가 없습니다.</div>}
       <div className="divider" style={{ margin: '12px 0 4px' }} />
       {(M || goals.length > 0) && (
-        <button className="help-toggle" style={{ fontWeight: 700, fontSize: 12.5, color: 'var(--ink)', padding: '6px 0' }} onClick={() => setOpen(!open)}>
+        <button className="help-toggle" style={{ fontWeight: 700, fontSize: 'calc(12.5px * var(--font-scale))', color: 'var(--ink)', padding: '6px 0' }} onClick={() => setOpen(!open)}>
           {open ? <ChevronDown size={14} /> : <ChevronRight size={14} />} {M ? '월간' : '연간'} 중요 목표와 결과 <span className="muted">{goals.length}개</span>
         </button>
       )}
@@ -204,7 +204,7 @@ function YearMonthReviews({ year, reviews }: { year: string; reviews: Record<str
   const months = Array.from({ length: 12 }, (_, i) => `${year}-${String(i + 1).padStart(2, '0')}`);
   return (
     <>
-      <button className="help-toggle" style={{ fontWeight: 700, fontSize: 12.5, color: 'var(--ink)', padding: '6px 0' }} onClick={() => setOpen(!open)}>
+      <button className="help-toggle" style={{ fontWeight: 700, fontSize: 'calc(12.5px * var(--font-scale))', color: 'var(--ink)', padding: '6px 0' }} onClick={() => setOpen(!open)}>
         {open ? <ChevronDown size={14} /> : <ChevronRight size={14} />} 한 해의 월간 Review
       </button>
       {open &&
@@ -296,7 +296,7 @@ function ExecutionLog({ start, end, label }: { start: string; end: string; label
       {groups.length === 0 && <div className="empty">이 기간에 날짜가 남은 업무 기록이 없습니다.</div>}
       {groups.map((g) => (
         <div key={g.key}>
-          <button className="help-toggle" style={{ fontWeight: 800, fontSize: 12.5, color: 'var(--ink)', padding: '8px 0 4px' }} onClick={() => setOpenKey(openKey === g.key ? null : g.key)}>
+          <button className="help-toggle" style={{ fontWeight: 800, fontSize: 'calc(12.5px * var(--font-scale))', color: 'var(--ink)', padding: '8px 0 4px' }} onClick={() => setOpenKey(openKey === g.key ? null : g.key)}>
             {openKey === g.key ? <ChevronDown size={14} /> : <ChevronRight size={14} />} {g.title} <span className="muted">{g.list.length}개</span>
           </button>
           {openKey === g.key && g.list.map((t) => <TaskRow key={t.id} task={t} withDate compact />)}
@@ -340,7 +340,7 @@ function RoutineReview({ start, end }: { start: string; end: string }) {
           전체 {total.done} / {total.total}회
         </span>
         <span className="spacer" />
-        <b style={{ fontSize: 20, fontFamily: 'var(--font-serif)' }}>{total.pct == null ? '–' : `${total.pct}%`}</b>
+        <b style={{ fontSize: 'calc(20px * var(--font-scale))', fontFamily: 'var(--font-serif)' }}>{total.pct == null ? '–' : `${total.pct}%`}</b>
       </div>
       {list.map((r) => {
         const rate = rateOf(r, checks, start, end, today);

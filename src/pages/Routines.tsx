@@ -57,7 +57,7 @@ export function RoutinesPage() {
         <PageHead eyebrow="Routines" title="루틴" desc="반복하는 습관을 정해 두면 하루 일과에 자동으로 들어가고, 얼마나 지켰는지 쌓여 갑니다." />
         <Card>
           <div style={{ padding: '18px 4px' }}>
-            <div style={{ fontWeight: 800, fontSize: 16, marginBottom: 6 }}>첫 루틴을 만들어 보세요</div>
+            <div style={{ fontWeight: 800, fontSize: 'calc(16px * var(--font-scale))', marginBottom: 6 }}>첫 루틴을 만들어 보세요</div>
             <div className="small" style={{ color: 'var(--ink-2)', marginBottom: 14 }}>
               요일과 시간을 정하면 Daily의 ‘오늘의 루틴’과 시간표에 매일 자동으로 나옵니다. 체크한 기록으로 달성률과 연속 일수를 보여 드려요.
             </div>

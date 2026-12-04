@@ -126,7 +126,7 @@ function ProjectCard({ project: p, tasks, onEdit }: { project: Project; tasks: T
       <div className="row" style={{ marginBottom: 8 }}>
         <Deadline p={p} />
         <span className="spacer" />
-        <span style={{ fontWeight: 800, fontSize: 15 }}>{prog.pct}%</span>
+        <span style={{ fontWeight: 800, fontSize: 'calc(15px * var(--font-scale))' }}>{prog.pct}%</span>
       </div>
       <div className="progress">
         <div style={{ width: `${prog.pct}%` }} />
@@ -191,7 +191,7 @@ export function ProjectDetailPage({ id }: { id: string }) {
               {prog.done} / {prog.total} 완료
             </span>
             <span className="spacer" />
-            <span style={{ fontWeight: 800, fontSize: 20 }}>{prog.pct}%</span>
+            <span style={{ fontWeight: 800, fontSize: 'calc(20px * var(--font-scale))' }}>{prog.pct}%</span>
           </div>
           <div className="progress">
             <div style={{ width: `${prog.pct}%` }} />

@@ -168,7 +168,7 @@ function MonthList({ month }: { month: string }) {
           </button>
           <div style={{ flex: 1, minWidth: 0 }}>
             {r.occ.map((o) => (
-              <button key={o.event.id} className="mev" style={{ display: 'block', fontSize: 12.5, padding: '2px 0' }} onClick={() => openEvent(undefined, o.event.id, r.d)}>
+              <button key={o.event.id} className="mev" style={{ display: 'block', fontSize: 'calc(12.5px * var(--font-scale))', padding: '2px 0' }} onClick={() => openEvent(undefined, o.event.id, r.d)}>
                 <b>{o.event.allDay ? '종일' : o.event.startTime}</b> {o.event.title}
               </button>
             ))}

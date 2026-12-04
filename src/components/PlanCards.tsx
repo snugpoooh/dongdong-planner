@@ -46,7 +46,7 @@ export function GoalsCard({ scope, period }: { scope: 'month' | 'year'; period: 
       <DirectionField key={dirKey} value={direction} onSave={(v) => setDirection(dirKey, v)} placeholder={M ? '이번 달에는 무엇에 마음을 두고 싶나요?' : '올해 어떤 방향으로 나아가고 싶나요?'} />
       <div className="divider" />
       <div className="row" style={{ marginBottom: 6 }}>
-        <div style={{ fontWeight: 800, fontSize: 14 }}>{M ? '이번 달의 중요한 목표' : '올해의 중요한 목표'}</div>
+        <div style={{ fontWeight: 800, fontSize: 'calc(14px * var(--font-scale))' }}>{M ? '이번 달의 중요한 목표' : '올해의 중요한 목표'}</div>
         <span className="spacer" />
         <button className="btn btn-soft" onClick={() => setAdding(true)}>
           <Plus /> 목표 추가

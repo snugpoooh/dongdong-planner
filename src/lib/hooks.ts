@@ -49,6 +49,15 @@ export function useThemeSync() {
   }, [theme, autoLightFrom, autoLightTo, mins]);
 }
 
+/** Applies the font-size multiplier from settings to every text in the app. */
+export function useFontScaleSync() {
+  const scale = useStore((s) => s.settings.fontScale);
+  useEffect(() => {
+    const v = Number.isFinite(scale) && scale >= 0.8 && scale <= 1.5 ? scale : 1;
+    document.documentElement.style.setProperty('--font-scale', String(v));
+  }, [scale]);
+}
+
 /** Debounced text field bound to a store value (auto-save). */
 export function useDraft(value: string, save: (v: string) => void, delay = 400) {
   const [draft, setDraft] = useState(value);

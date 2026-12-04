@@ -134,7 +134,7 @@ function Inner({ id, defaults }: { id?: string; defaults?: Partial<PlanEvent> })
             <label className="field-label accent">일정 설정</label>
             <div className="panel">
               <div style={{ padding: '10px 12px 12px' }}>
-                <div className="lbl" style={{ fontSize: 12.5, fontWeight: 700, marginBottom: 8 }}>
+                <div className="lbl" style={{ fontSize: 'calc(12.5px * var(--font-scale))', fontWeight: 700, marginBottom: 8 }}>
                   트랙
                 </div>
                 <div className="seg" style={{ width: '100%', display: 'grid', gridTemplateColumns: `repeat(${tracks.length + 1}, 1fr)` }}>

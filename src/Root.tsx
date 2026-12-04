@@ -4,11 +4,12 @@ import App from './App';
 import { AuthScreen, NotConfigured, RecoveryScreen, Splash } from './components/Auth';
 import { initialIsRecovery, supabase, supabaseConfigured } from './lib/supabase';
 import { retrySync, startSync, stopSync, useAuth } from './lib/sync';
-import { useThemeSync } from './lib/hooks';
+import { useFontScaleSync, useThemeSync } from './lib/hooks';
 
 /** Auth gate: the planner opens only for a signed-in account. */
 export default function Root() {
   useThemeSync();
+  useFontScaleSync();
   const status = useAuth((s) => s.status);
   const ready = useAuth((s) => s.ready);
   const sync = useAuth((s) => s.sync);

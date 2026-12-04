@@ -13,7 +13,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -72,19 +72,19 @@ a {
 }
 .brand-name {
   font-weight: 700;
-  font-size: 16px;
+  font-size: calc(16px * var(--font-scale));
   letter-spacing: -0.01em;
   line-height: 1.1;
 }
 .brand-sub {
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--font-scale));
   letter-spacing: 0.16em;
   color: var(--ink-3);
   font-weight: 600;
   margin-top: 3px;
 }
 .nav-section {
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--ink-3);
@@ -98,7 +98,7 @@ a {
   height: 36px;
   padding: 0 10px;
   border-radius: var(--radius-sm);
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   color: var(--ink-2);
   width: 100%;
   text-align: left;
@@ -125,7 +125,7 @@ a {
 }
 .nav-count {
   margin-left: auto;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--ink-3);
   font-weight: 600;
   min-width: 18px;
@@ -137,7 +137,7 @@ a {
   padding-top: 14px;
 }
 .theme-label {
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 700;
   color: var(--ink-2);
   padding: 0 6px 6px;
@@ -172,7 +172,7 @@ a {
   gap: 9px;
   height: 32px;
   padding: 0 8px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   color: var(--ink-2);
   border-radius: var(--radius-sm);
   width: 100%;
@@ -208,7 +208,7 @@ a {
   background: var(--bg);
 }
 .crumb {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--ink-2);
@@ -254,7 +254,7 @@ a {
   flex: 1;
 }
 .eyebrow {
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--sepia);
@@ -264,7 +264,7 @@ a {
 .page-title {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 46px;
+  font-size: calc(46px * var(--font-scale));
   line-height: 1.12;
   letter-spacing: -0.035em;
   margin: 0;
@@ -275,13 +275,13 @@ a {
 }
 .page-title small {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
   font-weight: 500;
   color: var(--ink-2);
   letter-spacing: 0;
 }
 .page-desc {
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   color: var(--ink-2);
   margin-top: 8px;
 }
@@ -307,7 +307,7 @@ a {
   height: 34px;
   padding: 0 12px;
   border-radius: var(--radius-sm);
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   font-weight: 700;
   white-space: nowrap;
   border: 1px solid transparent;
@@ -358,7 +358,7 @@ a {
 .btn-sm {
   height: 28px;
   padding: 0 9px;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
 }
 .btn-lg {
   height: 40px;
@@ -404,7 +404,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   font-weight: 700;
   color: var(--navy-soft-ink);
 }
@@ -432,7 +432,7 @@ a {
   height: 28px;
   padding: 0 11px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   font-weight: 600;
   color: var(--ink-3);
 }
@@ -450,7 +450,7 @@ a {
   gap: 18px;
 }
 .tabs-text button {
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   color: var(--ink-3);
   padding-bottom: 3px;
@@ -495,7 +495,7 @@ a {
   height: 15px;
 }
 .card-kicker {
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 0.17em;
   color: var(--ink-2);
@@ -503,7 +503,7 @@ a {
   line-height: 1.2;
 }
 .card-title {
-  font-size: 17px;
+  font-size: calc(17px * var(--font-scale));
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1.3;
@@ -516,12 +516,12 @@ a {
   align-items: center;
 }
 .card-hint {
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   color: var(--ink-2);
   margin: -4px 0 12px;
 }
 .empty {
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   color: var(--ink-3);
   padding: 4px 0;
 }
@@ -543,10 +543,10 @@ a {
   color: var(--ink-3);
 }
 .small {
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
 }
 .tiny {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
 }
 .row {
   display: flex;
@@ -571,7 +571,7 @@ a {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   padding: 8px 11px;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
@@ -609,7 +609,7 @@ a {
   padding-right: 28px;
 }
 .field-label {
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   font-weight: 700;
   color: var(--ink-2);
   margin-bottom: 6px;
@@ -626,7 +626,7 @@ a {
   background: transparent;
   background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px);
   line-height: 32px;
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
   padding: 0 2px;
   min-height: 96px;
   display: block;
@@ -656,7 +656,7 @@ a {
   height: 20px;
   padding: 0 7px;
   border-radius: 5px;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 800;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -708,7 +708,7 @@ a {
   place-items: center;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   flex: none;
 }
 .group-letter.A {
@@ -791,7 +791,7 @@ a {
   display: block;
 }
 .task-title {
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   font-weight: 600;
   line-height: 1.35;
   display: flex;
@@ -806,7 +806,7 @@ a {
   flex: none;
 }
 .task-sub {
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   color: var(--ink-3);
   margin-top: 1px;
 }
@@ -859,12 +859,12 @@ a {
   border-top: 0;
 }
 .group-name {
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   font-weight: 700;
 }
 .group-count {
   margin-left: auto;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--ink-2);
   font-weight: 600;
 }
@@ -875,7 +875,7 @@ a {
   margin-left: 6px;
 }
 .group-empty {
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--ink-3);
   padding: 2px 4px 12px;
 }
@@ -883,7 +883,7 @@ a {
   background: var(--field);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--ink-2);
   margin: 8px 0 6px;
 }
@@ -914,12 +914,12 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--ink-2);
   margin: 10px 0 4px;
 }
 .help-toggle {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--ink-2);
   display: inline-flex;
   align-items: center;
@@ -940,7 +940,7 @@ a {
 }
 .unsorted-title {
   font-weight: 800;
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
 }
 .unsorted-title small {
   font-weight: 600;
@@ -948,7 +948,7 @@ a {
   margin-left: 3px;
 }
 .section-label {
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   font-weight: 700;
   color: var(--ink);
   margin: 14px 0 4px;
@@ -994,7 +994,7 @@ a {
 .tl-time {
   width: 46px;
   flex: none;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   color: var(--ink-2);
   text-align: right;
   padding-right: 8px;
@@ -1028,7 +1028,7 @@ a {
   overflow: hidden;
   color: var(--event-ink);
   text-align: left;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   line-height: 1.3;
 }
 .tl-event:hover {
@@ -1036,12 +1036,12 @@ a {
   z-index: 3;
 }
 .tl-event .t {
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   opacity: 0.85;
 }
 .tl-event .n {
   font-weight: 700;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
 }
 .tl-event.open-end {
   border-bottom-style: dashed;
@@ -1083,7 +1083,7 @@ a {
   top: -9px;
   background: var(--now);
   color: #fff;
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--font-scale));
   font-weight: 800;
   height: 18px;
   line-height: 18px;
@@ -1103,7 +1103,7 @@ a {
   border-left: 3px solid var(--event-line);
   color: var(--event-ink);
   border-radius: 4px;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   font-weight: 700;
   padding: 3px 8px;
 }
@@ -1134,17 +1134,17 @@ a {
 }
 .event-item .time {
   font-weight: 800;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   min-width: 44px;
   align-self: center;
   font-variant-numeric: tabular-nums;
 }
 .event-item .name {
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
 }
 .event-item .meta {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--ink-2);
   margin-top: 1px;
 }
@@ -1166,13 +1166,13 @@ a {
   height: 38px;
   display: grid;
   place-items: center;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   font-weight: 700;
   border-left: 1px solid var(--line);
 }
 .week-head > div:first-child {
   border-left: 0;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   color: var(--ink-3);
   font-weight: 600;
 }
@@ -1207,7 +1207,7 @@ a {
 }
 .week-allday > div:first-child {
   border-left: 0;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   color: var(--ink-3);
   display: grid;
   place-items: center;
@@ -1216,7 +1216,7 @@ a {
   background: var(--event-bg);
   color: var(--event-ink);
   border-left: 3px solid var(--event-line);
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 700;
   border-radius: 3px;
   padding: 1px 5px;
@@ -1232,7 +1232,7 @@ a {
 }
 .week-times > div {
   height: 33px;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   color: var(--ink-2);
   text-align: right;
   padding-right: 8px;
@@ -1286,7 +1286,7 @@ a {
   left: 2px;
   background: var(--now);
   color: #fff;
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--font-scale));
   font-weight: 800;
   height: 18px;
   line-height: 18px;
@@ -1306,7 +1306,7 @@ a {
 }
 .month-dows div {
   text-align: center;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--ink-2);
   font-weight: 600;
 }
@@ -1355,7 +1355,7 @@ a {
   border-color: color-mix(in srgb, var(--today-line) 60%, var(--line));
 }
 .mnum {
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   font-weight: 800;
   align-self: flex-start;
   border-radius: 4px;
@@ -1393,7 +1393,7 @@ a {
   height: 13px;
 }
 .mev {
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   line-height: 1.35;
   color: var(--ink-2);
   white-space: nowrap;
@@ -1406,13 +1406,13 @@ a {
   border-radius: 50%;
   border: 1.4px solid var(--today-line);
   color: var(--sepia);
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-weight: 800;
   display: grid;
   place-items: center;
 }
 .mholiday {
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--font-scale));
   color: var(--sun-ink);
   white-space: nowrap;
   overflow: hidden;
@@ -1428,24 +1428,24 @@ a {
   width: 72px;
   flex: none;
   font-weight: 800;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
 }
 .month-list .mday-date small {
   display: block;
   font-weight: 500;
   color: var(--ink-3);
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
 }
 
 /* ---------- year glance ---------- */
 .year-stats {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--ink-2);
 }
 .year-legend {
   display: flex;
   gap: 12px;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   color: var(--ink-2);
   margin: -6px 0 14px;
   align-items: center;
@@ -1472,7 +1472,7 @@ a {
   padding-top: 10px;
 }
 .ymonth-title {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 800;
   letter-spacing: 0.1em;
   margin-bottom: 8px;
@@ -1489,13 +1489,13 @@ a {
   text-align: center;
 }
 .ydow {
-  font-size: 9px;
+  font-size: calc(9px * var(--font-scale));
   color: var(--ink-3);
   padding-bottom: 3px;
 }
 .yday {
   position: relative;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 700;
   height: 21px;
   display: grid;
@@ -1573,7 +1573,7 @@ a {
   text-align: left;
 }
 .goal-title {
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
   font-weight: 800;
 }
 .goal-row.done .goal-title {
@@ -1592,7 +1592,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 600;
   color: var(--ink-2);
   background: var(--field);
@@ -1616,7 +1616,7 @@ a {
   border-bottom: 1px solid var(--rule);
   background: transparent;
   outline: none;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   padding: 4px 2px;
 }
 .ms-row.done input[type='text'] {
@@ -1645,13 +1645,13 @@ a {
   margin-bottom: 14px;
 }
 .saw-head .k {
-  font-size: 9px;
+  font-size: calc(9px * var(--font-scale));
   letter-spacing: 0.18em;
   font-weight: 700;
   opacity: 0.85;
 }
 .saw-head .t {
-  font-size: 16px;
+  font-size: calc(16px * var(--font-scale));
   font-weight: 800;
 }
 .role-block {
@@ -1667,11 +1667,11 @@ a {
 }
 .role-name {
   font-weight: 800;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
 }
 .copy-btn {
   margin-left: auto;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--ink-3);
   display: inline-flex;
   align-items: center;
@@ -1694,13 +1694,13 @@ a {
   border-radius: 7px;
   background: var(--card);
   padding: 6px 0;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   font-weight: 800;
   line-height: 1.25;
 }
 .day-pills button small {
   display: block;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -1716,7 +1716,7 @@ a {
   border-color: var(--line-strong);
 }
 .date-group {
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   font-weight: 800;
   color: var(--navy-soft-ink);
   margin: 8px 0 2px;
@@ -1758,7 +1758,7 @@ a {
   border: 0;
   background: transparent;
   outline: none;
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
   padding: 6px 2px;
   border-bottom: 1px solid var(--rule);
 }
@@ -1766,11 +1766,11 @@ a {
 /* ---------- review ---------- */
 .q-title {
   font-weight: 800;
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
   margin-bottom: 3px;
 }
 .q-hint {
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   color: var(--ink-2);
   margin-bottom: 8px;
 }
@@ -1782,7 +1782,7 @@ a {
   padding-top: 12px;
   display: flex;
   align-items: center;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--ink-2);
 }
 
@@ -1794,12 +1794,12 @@ a {
   display: flex;
   align-items: center;
   font-weight: 800;
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
   margin-bottom: 4px;
 }
 .deleg-check {
   margin-left: auto;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   font-weight: 700;
   display: inline-flex;
   gap: 5px;
@@ -1813,7 +1813,7 @@ a {
   color: var(--now);
 }
 .history {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--ink-2);
   padding: 4px 0 6px 34px;
 }
@@ -1879,13 +1879,13 @@ a {
 }
 .modal-bar .cancel {
   justify-self: start;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   color: var(--ink-2);
   font-weight: 600;
 }
 .modal-bar .ttl {
   font-weight: 800;
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
 }
 .modal-bar .save {
   justify-self: end;
@@ -1898,11 +1898,11 @@ a {
 }
 .modal-head h3 {
   margin: 0;
-  font-size: 17px;
+  font-size: calc(17px * var(--font-scale));
   font-weight: 800;
 }
 .modal-head .k {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 700;
   color: var(--sepia);
   margin-bottom: 2px;
@@ -1926,7 +1926,7 @@ a {
   border: 1px solid var(--line-strong);
   border-radius: 6px;
   background: var(--card);
-  font-size: 24px;
+  font-size: calc(24px * var(--font-scale));
   font-weight: 800;
   padding: 8px 10px;
   outline: none;
@@ -1937,7 +1937,7 @@ a {
   border-bottom: 1px solid var(--line);
   border-radius: 0;
   padding: 4px 0 10px;
-  font-size: 26px;
+  font-size: calc(26px * var(--font-scale));
 }
 .title-input:focus {
   border-color: color-mix(in srgb, var(--navy) 60%, var(--line-strong));
@@ -1960,7 +1960,7 @@ a {
   padding: 0 12px;
   min-height: 44px;
   border-bottom: 1px solid color-mix(in srgb, var(--line-strong) 45%, transparent);
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
 }
 .panel-row:last-child {
   border-bottom: 0;
@@ -1968,7 +1968,7 @@ a {
 .panel-row > label:first-child,
 .panel-row > .lbl {
   font-weight: 700;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   white-space: nowrap;
 }
 .panel-row input[type='date'],
@@ -1979,7 +1979,7 @@ a {
   border: 0;
   background: transparent;
   text-align: right;
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
   font-weight: 600;
   outline: none;
   color: var(--ink);
@@ -2001,7 +2001,7 @@ a {
   border-left: 1px solid color-mix(in srgb, var(--line-strong) 45%, transparent);
 }
 .panel-note {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--ink-2);
   padding: 6px 2px 0;
 }
@@ -2020,7 +2020,7 @@ a {
   border-radius: 7px;
   border: 1px solid var(--line);
   background: var(--card);
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   font-weight: 700;
   color: var(--ink-2);
 }
@@ -2044,21 +2044,21 @@ a {
   color: var(--a-ink);
   border-color: transparent;
   font-family: var(--font-serif);
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
 }
 .choice.gb {
   background: var(--b-bg);
   color: var(--b-ink);
   border-color: transparent;
   font-family: var(--font-serif);
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
 }
 .choice.gc {
   background: var(--c-bg);
   color: var(--c-ink);
   border-color: transparent;
   font-family: var(--font-serif);
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
 }
 .choice.on {
   outline: 2px solid var(--ink-2);
@@ -2081,7 +2081,7 @@ a {
   width: 100%;
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   text-align: left;
 }
 .link-row svg {
@@ -2095,7 +2095,7 @@ a {
 .link-row .val {
   margin-left: auto;
   color: var(--ink-2);
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   display: inline-flex;
   gap: 4px;
   align-items: center;
@@ -2105,7 +2105,7 @@ a {
   align-items: center;
   gap: 8px;
   width: 100%;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   font-weight: 800;
   padding: 10px 0 8px;
   border-top: 1px solid var(--line);
@@ -2136,7 +2136,7 @@ a {
   border-radius: 8px;
   background: var(--field);
   font-weight: 700;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   border: 1.5px solid transparent;
   text-align: left;
 }
@@ -2153,7 +2153,7 @@ a {
 }
 .status-choice .cur-tag {
   margin-left: auto;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   color: var(--ink-3);
   font-weight: 600;
 }
@@ -2198,7 +2198,7 @@ a {
   gap: 7px;
   box-shadow: var(--shadow-fab);
   font-weight: 800;
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
 }
 .fab svg {
   width: 19px;
@@ -2207,7 +2207,7 @@ a {
 .fab .count {
   background: #fff;
   color: var(--navy);
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   border-radius: 9px;
   min-width: 18px;
   height: 18px;
@@ -2220,12 +2220,12 @@ a {
   padding: 10px 0;
 }
 .inbox-item .txt {
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   white-space: pre-wrap;
   word-break: break-word;
 }
 .inbox-item .meta {
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   color: var(--ink-3);
   margin-top: 3px;
   display: flex;
@@ -2257,7 +2257,7 @@ a {
   border: 0;
   outline: none;
   background: transparent;
-  font-size: 16px;
+  font-size: calc(16px * var(--font-scale));
 }
 .result {
   display: block;
@@ -2271,17 +2271,17 @@ a {
   background: var(--card-2);
 }
 .result .k {
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--sepia);
 }
 .result .t {
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   font-weight: 700;
 }
 .result .s {
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--ink-2);
   white-space: nowrap;
   overflow: hidden;
@@ -2304,7 +2304,7 @@ mark {
   border-radius: 9px;
   padding: 10px 14px;
   margin-bottom: 18px;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
 }
 .banner svg {
   width: 16px;
@@ -2324,7 +2324,7 @@ mark {
   color: var(--bg);
   border-radius: 10px;
   padding: 10px 16px;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   font-weight: 600;
   z-index: 200;
   box-shadow: var(--shadow-md);
@@ -2341,13 +2341,13 @@ mark {
 }
 .triage-card .t {
   font-weight: 800;
-  font-size: 14.5px;
+  font-size: calc(14.5px * var(--font-scale));
   margin-bottom: 10px;
 }
 
 /* ---------- misc ---------- */
 .kbd {
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   border: 1px solid var(--line-strong);
   border-bottom-width: 2px;
   border-radius: 4px;
@@ -2376,6 +2376,7 @@ mark {
 .settings-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 6px 0;
 }
@@ -2451,7 +2452,7 @@ mark {
     align-items: flex-start;
   }
   .page-title {
-    font-size: 36px;
+    font-size: calc(36px * var(--font-scale));
   }
   .year-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2462,7 +2463,7 @@ mark {
     padding: 4px 4px;
   }
   .mev {
-    font-size: 9.5px;
+    font-size: calc(9.5px * var(--font-scale));
   }
   .mev-time {
     display: none;
@@ -2537,7 +2538,7 @@ mark {
 }
 .auth-name {
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: calc(26px * var(--font-scale));
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -2550,17 +2551,17 @@ mark {
 }
 .auth-tabs button {
   height: 34px;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
 }
 .auth-title {
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size: calc(24px * var(--font-scale));
   font-weight: 600;
   letter-spacing: -0.03em;
   margin: 0 0 6px;
 }
 .auth-sub {
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   color: var(--ink-2);
   margin: 0 0 18px;
 }
@@ -2569,7 +2570,7 @@ mark {
 }
 .auth-input {
   height: 44px;
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
 }
 .auth-eye {
   position: absolute;
@@ -2591,14 +2592,14 @@ mark {
   height: 16px;
 }
 .auth-hint {
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   color: var(--ink-3);
   margin-top: 5px;
 }
 .auth-submit {
   width: 100%;
   height: 46px;
-  font-size: 14.5px;
+  font-size: calc(14.5px * var(--font-scale));
   margin-top: 6px;
 }
 .auth-error {
@@ -2606,7 +2607,7 @@ mark {
   color: var(--danger);
   border-radius: 8px;
   padding: 9px 12px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   font-weight: 600;
   margin: 4px 0 10px;
 }
@@ -2615,14 +2616,14 @@ mark {
   color: var(--navy-soft-ink);
   border-radius: 8px;
   padding: 9px 12px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   font-weight: 600;
   margin: 4px 0 10px;
 }
 .auth-link {
   display: block;
   margin: 16px auto 0;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   color: var(--ink-2);
 }
 .auth-link:hover {
@@ -2644,11 +2645,11 @@ mark {
 }
 .auth-done h1 {
   font-family: var(--font-serif);
-  font-size: 22px;
+  font-size: calc(22px * var(--font-scale));
   margin: 0 0 10px;
 }
 .auth-done p {
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
   color: var(--ink-2);
   line-height: 1.65;
   margin: 0 0 10px;
@@ -2660,7 +2661,7 @@ mark {
   margin-top: 16px;
 }
 .auth-tagline {
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--ink-3);
   margin-top: 18px;
   text-align: center;
@@ -2672,7 +2673,7 @@ mark {
   gap: 14px;
 }
 .splash-text {
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   color: var(--ink-2);
 }
 .ellipsis {
@@ -2703,7 +2704,7 @@ mark {
 
 /* ---------- routines ---------- */
 .routine-count {
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   font-weight: 800;
   color: var(--routine-ink);
   background: var(--routine-bg);
@@ -2786,7 +2787,7 @@ mark {
   border: 1px solid var(--line);
   background: var(--card);
   font-weight: 700;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   color: var(--ink-2);
 }
 .dow-pick button.sun {
@@ -2820,13 +2821,13 @@ mark {
   min-width: 0;
 }
 .stat-k {
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   font-weight: 700;
   color: var(--ink-2);
 }
 .stat-v {
   font-family: var(--font-serif);
-  font-size: 32px;
+  font-size: calc(32px * var(--font-scale));
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -2835,13 +2836,13 @@ mark {
 }
 .stat-v small {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: calc(14px * var(--font-scale));
   font-weight: 600;
   color: var(--ink-3);
   margin-left: 2px;
 }
 .stat-s {
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   color: var(--ink-3);
   margin-top: 2px;
 }
@@ -2865,7 +2866,7 @@ mark {
   top: -7px;
   width: 30px;
   text-align: right;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
@@ -2918,7 +2919,7 @@ mark {
   left: 50%;
   transform: translateX(-50%);
   font-style: normal;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 700;
   color: var(--ink-2);
   padding-bottom: 3px;
@@ -2932,7 +2933,7 @@ mark {
   color: var(--bg);
   border-radius: 7px;
   padding: 5px 9px;
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   white-space: nowrap;
   pointer-events: none;
   display: flex;
@@ -2941,12 +2942,12 @@ mark {
   z-index: 3;
 }
 .chart-tip b {
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
 }
 .chart-x {
   display: flex;
   margin: 6px 0 0 34px;
-  font-size: 10px;
+  font-size: calc(10px * var(--font-scale));
   color: var(--ink-3);
 }
 .chart-x span {
@@ -2957,7 +2958,7 @@ mark {
   overflow: visible;
 }
 .chart-x.even span {
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   font-weight: 700;
   color: var(--ink-2);
 }
@@ -2969,7 +2970,7 @@ mark {
 }
 .chart-table {
   margin-top: 12px;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
 }
 .chart-table summary {
   cursor: pointer;
@@ -3011,7 +3012,7 @@ mark {
   border-bottom: 1px solid var(--line);
 }
 .rt-head {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   font-weight: 700;
   color: var(--ink-3);
   padding-top: 0;
@@ -3019,7 +3020,7 @@ mark {
 .rt-row .num {
   text-align: right;
   font-variant-numeric: tabular-nums;
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
 }
 .rt-name {
   display: flex;
@@ -3031,10 +3032,10 @@ mark {
 }
 .rt-name .t {
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--font-scale));
 }
 .rt-name .s {
-  font-size: 11px;
+  font-size: calc(11px * var(--font-scale));
   color: var(--ink-3);
   width: 100%;
   order: 3;
@@ -3058,7 +3059,7 @@ mark {
   border-radius: 0 4px 4px 0;
 }
 .hval {
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   font-weight: 700;
   min-width: 36px;
   text-align: right;
@@ -3080,7 +3081,7 @@ mark {
 }
 .tk-day {
   text-align: center;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--font-scale));
   font-weight: 700;
   line-height: 1.1;
   color: var(--ink-2);
@@ -3088,7 +3089,7 @@ mark {
 }
 .tk-day small {
   display: block;
-  font-size: 9px;
+  font-size: calc(9px * var(--font-scale));
   font-weight: 500;
   color: var(--ink-3);
 }
@@ -3107,7 +3108,7 @@ mark {
   padding: 0 3px;
 }
 .tk-name {
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   font-weight: 700;
   text-align: left;
   white-space: nowrap;
@@ -3172,7 +3173,7 @@ mark {
   cursor: default;
 }
 .tk-pct {
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   font-weight: 800;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -3181,7 +3182,7 @@ mark {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 16px;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   color: var(--ink-2);
   margin-top: 12px;
   align-items: center;
@@ -3221,7 +3222,7 @@ mark {
     display: none;
   }
   .stat-v {
-    font-size: 26px;
+    font-size: calc(26px * var(--font-scale));
   }
 }
 
@@ -3268,7 +3269,7 @@ mark {
 }
 .gcal-status {
   grid-column: 1 / -1;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--font-scale));
   color: var(--ink-3);
 }
 .gcal-status.err {
@@ -3291,7 +3292,7 @@ mark {
 .gcal-steps {
   margin: 4px 0 0;
   padding-left: 20px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   color: var(--ink-2);
   line-height: 1.7;
 }
@@ -3320,7 +3321,7 @@ mark {
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--card);
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--font-scale));
   font-weight: 600;
   color: var(--ink-2);
   transition: background 0.15s, border-color 0.15s, color 0.15s;
@@ -3342,7 +3343,7 @@ mark {
 }
 .diary-text {
   min-height: 256px;
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
 }
 .diary-foot {
   margin-top: 10px;
@@ -3351,7 +3352,7 @@ mark {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--ink-2);
   margin-bottom: 10px;
 }
@@ -3406,12 +3407,12 @@ mark {
   gap: 2px;
 }
 .diary-item-date {
-  font-size: 13px;
+  font-size: calc(13px * var(--font-scale));
   font-weight: 700;
   line-height: 28px;
 }
 .diary-item-text {
-  font-size: 12px;
+  font-size: calc(12px * var(--font-scale));
   color: var(--ink-2);
   white-space: pre-wrap;
   display: -webkit-box;
@@ -3422,6 +3423,6 @@ mark {
 @media (max-width: 860px) {
   /* 16px keeps iOS from zooming in when the field gets focus */
   .diary-text {
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale));
   }
 }

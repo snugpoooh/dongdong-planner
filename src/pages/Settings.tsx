@@ -173,6 +173,22 @@ export function SettingsPage() {
           <Card kicker="Calendar" title="달력과 표시">
             <div className="settings-row">
               <span className="small" style={{ fontWeight: 700 }}>
+                글자 크기
+              </span>
+              <span className="spacer" />
+              <Seg
+                value={String(settings.fontScale ?? 1)}
+                onChange={(v) => update({ fontScale: Number(v) })}
+                options={[
+                  { value: '0.9', label: '작게' },
+                  { value: '1', label: '기본' },
+                  { value: '1.15', label: '크게' },
+                  { value: '1.3', label: '아주 크게' },
+                ]}
+              />
+            </div>
+            <div className="settings-row">
+              <span className="small" style={{ fontWeight: 700 }}>
                 월간 달력 시작
               </span>
               <span className="spacer" />
