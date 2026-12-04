@@ -114,6 +114,7 @@ export interface Project {
   id: string;
   title: string;
   track: string | null;
+  category?: string | null; // settings.projectCategories id; 없으면 미분류
   deadline: DateKey | null;
   memo: string;
   order: number;
@@ -199,6 +200,7 @@ export interface Settings {
   dismissedReminders: string[];
   calendars: GCalendar[];
   fontScale: number; // 글자 크기 배율 (1 = 기본)
+  projectCategories: Role[]; // 프로젝트를 묶는 큰 분류
 }
 
 /** A habit repeated on chosen weekdays; it shows up in each matching day automatically. */

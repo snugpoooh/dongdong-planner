@@ -3426,3 +3426,43 @@ mark {
     font-size: calc(16px * var(--font-scale));
   }
 }
+
+/* 프로젝트 카테고리 묶음 */
+.proj-cat + .proj-cat {
+  margin-top: 6px;
+}
+.proj-cat-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 10px;
+}
+.proj-cat-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 0;
+  color: var(--ink);
+  border-radius: 6px;
+}
+.proj-cat-toggle svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ink-3);
+}
+.proj-cat-name {
+  font-family: var(--font-serif);
+  font-size: calc(17px * var(--font-scale));
+  font-weight: 700;
+}
+.proj-cat-count {
+  font-size: calc(11.5px * var(--font-scale));
+  font-weight: 700;
+  color: var(--ink-3);
+  background: var(--field);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.proj-cat-head .icon-btn {
+  margin-left: auto;
+}

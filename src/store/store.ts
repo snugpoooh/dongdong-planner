@@ -52,6 +52,7 @@ export const DEFAULT_SETTINGS: Settings = {
   reviewReminders: true,
   dismissedReminders: [],
   calendars: [],
+  projectCategories: [],
 };
 
 export const emptyMos = (): MosContent => ({ mission: '', objectives: [], strategies: [] });
@@ -343,6 +344,7 @@ export const useStore = create<Store>()(
           id: uid(),
           title: '',
           track: null,
+          category: null,
           deadline: null,
           memo: '',
           order: Date.now(),

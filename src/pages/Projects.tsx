@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, Briefcase, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, Briefcase, ChevronDown, ChevronRight, Plus, Trash2 } from 'lucide-react';
 import { Card, Modal, ModalHead, PageHead, Seg } from '../components/ui';
 import { TaskRow, TrackBadge, useTrackName } from '../components/tasks';
 import { useStore } from '../store/store';
@@ -8,17 +8,39 @@ import { byOrder, progressOf } from '../store/selectors';
 import { diffDays, mdDow } from '../lib/date';
 import { useToday } from '../lib/hooks';
 import { go } from '../lib/router';
+import { uid } from '../lib/id';
 import type { Project, Task } from '../store/types';
 
 export function ProjectsPage() {
   const projectsAll = useStore((s) => s.projects);
   const tasksAll = useStore((s) => s.tasks);
   const tracks = useStore((s) => s.settings.tracks);
-  const [editing, setEditing] = useState<string | 'new' | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
   const [filter, setFilter] = useState<string>('all');
+  const categories = useStore((s) => s.settings.projectCategories ?? []);
+  const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
   const projects = useMemo(
     () => projectsAll.filter((p) => !p.deletedAt && (filter === 'all' || p.track === filter)).sort((a, b) => a.order - b.order),
     [projectsAll, filter],
+  );
+  // 카테고리 순서대로 묶고, 카테고리가 없거나 지워진 프로젝트는 맨 아래 「미분류」에 둔다.
+  const sections = useMemo(() => {
+    if (categories.length === 0) return null;
+    const known = new Set(categories.map((c) => c.id));
+    const list = categories.map((c) => ({ id: c.id, name: c.name, items: projects.filter((p) => p.category === c.id) }));
+    const rest = projects.filter((p) => !p.category || !known.has(p.category));
+    if (rest.length) list.push({ id: '', name: '미분류', items: rest });
+    return list;
+  }, [categories, projects]);
+  const toggle = (id: string) =>
+    setCollapsed((s) => {
+      const n = new Set(s);
+      if (n.has(id)) n.delete(id);
+      else n.add(id);
+      return n;
+    });
+  const card = (p: Project) => (
+    <ProjectCard key={p.id} project={p} tasks={tasksAll.filter((t) => !t.deletedAt && t.projectId === p.id).sort(byOrder)} onEdit={() => setEditing(p.id)} />
   );
   return (
     <div className="page">
@@ -27,7 +49,7 @@ export function ProjectsPage() {
         title="프로젝트"
         desc="마감일과 선행 업무를 연결하고, 같은 체크 상태를 모든 계획 화면에서 확인합니다."
         side={
-          <button className="btn btn-primary btn-lg" onClick={() => setEditing('new')}>
+          <button className="btn btn-primary btn-lg" onClick={() => setEditing('__new')}>
             <Plus /> 프로젝트 추가
           </button>
         }
@@ -43,11 +65,39 @@ export function ProjectsPage() {
             <div className="empty">여러 개의 할 일을 마쳐야 완성되는 일을 프로젝트로 묶어보세요.</div>
           </Card>
         )}
-        {projects.map((p) => (
-          <ProjectCard key={p.id} project={p} tasks={tasksAll.filter((t) => !t.deletedAt && t.projectId === p.id).sort(byOrder)} onEdit={() => setEditing(p.id)} />
-        ))}
+        {sections === null
+          ? projects.map(card)
+          : projects.length > 0 &&
+            sections
+              .filter((sec) => filter === 'all' || sec.items.length > 0)
+              .map((sec) => {
+              const open = !collapsed.has(sec.id);
+              return (
+                <section key={sec.id || 'none'} className="proj-cat">
+                  <div className="proj-cat-head">
+                    <button className="proj-cat-toggle" aria-expanded={open} onClick={() => toggle(sec.id)}>
+                      {open ? <ChevronDown /> : <ChevronRight />}
+                      <span className="proj-cat-name">{sec.name}</span>
+                      <span className="proj-cat-count">{sec.items.length}</span>
+                    </button>
+                    {sec.id && (
+                      <button className="icon-btn soft" aria-label={`${sec.name}에 프로젝트 추가`} onClick={() => setEditing(`__new:${sec.id}`)}>
+                        <Plus />
+                      </button>
+                    )}
+                  </div>
+                  {open && (sec.items.length === 0 ? <div className="group-empty">이 카테고리에 프로젝트가 없습니다.</div> : <div className="stack">{sec.items.map(card)}</div>)}
+                </section>
+              );
+            })}
       </div>
-      {editing && <ProjectModal id={editing === 'new' ? undefined : editing} onClose={() => setEditing(null)} />}
+      {editing && (
+        <ProjectModal
+          id={editing.startsWith('__new') ? undefined : editing}
+          defaultCategory={editing.startsWith('__new:') ? editing.slice(6) : undefined}
+          onClose={() => setEditing(null)}
+        />
+      )}
     </div>
   );
 }
@@ -147,6 +197,7 @@ export function ProjectDetailPage({ id }: { id: string }) {
   const p = useStore((s) => s.projects.find((x) => x.id === id));
   const tasksAll = useStore((s) => s.tasks);
   const trackName = useTrackName();
+  const categoryName = useStore((s) => (p?.category ? s.settings.projectCategories?.find((c) => c.id === p.category)?.name : undefined));
   const [editing, setEditing] = useState(false);
   const tasks = useMemo(() => tasksAll.filter((t) => !t.deletedAt && t.projectId === id).sort(byOrder), [tasksAll, id]);
   if (!p || p.deletedAt) {
@@ -170,7 +221,7 @@ export function ProjectDetailPage({ id }: { id: string }) {
         <ArrowLeft /> 프로젝트 목록
       </button>
       <PageHead
-        eyebrow={trackName(p.track) || 'Project'}
+        eyebrow={[categoryName, trackName(p.track)].filter(Boolean).join(' · ') || 'Project'}
         title={p.title}
         desc={<Deadline p={p} />}
         side={
@@ -219,18 +270,37 @@ export function ProjectDetailPage({ id }: { id: string }) {
   );
 }
 
-function ProjectModal({ id, onClose }: { id?: string; onClose: () => void }) {
+const NEW_CATEGORY = '__new_category';
+
+function ProjectModal({ id, defaultCategory, onClose }: { id?: string; defaultCategory?: string; onClose: () => void }) {
   const existing = useStore((s) => (id ? s.projects.find((p) => p.id === id) : undefined));
   const tracks = useStore((s) => s.settings.tracks);
-  const { addProject, updateProject, deleteProject } = useStore.getState();
+  const categories = useStore((s) => s.settings.projectCategories ?? []);
+  const { addProject, updateProject, deleteProject, updateSettings } = useStore.getState();
   const notify = useUi((s) => s.notify);
   const [title, setTitle] = useState(existing?.title ?? '');
   const [track, setTrack] = useState(existing?.track ?? tracks[0]?.id ?? '');
+  const [category, setCategory] = useState(() => {
+    const c = existing ? existing.category : defaultCategory;
+    return c && categories.some((x) => x.id === c) ? c : '';
+  });
+  const [newCategory, setNewCategory] = useState('');
   const [deadline, setDeadline] = useState(existing?.deadline ?? '');
   const [memo, setMemo] = useState(existing?.memo ?? '');
   const save = () => {
     if (!title.trim()) return notify('프로젝트 이름을 입력하세요.');
-    const data = { title: title.trim(), track: track || null, deadline: deadline || null, memo };
+    let categoryId: string | null = category || null;
+    if (category === NEW_CATEGORY) {
+      const name = newCategory.trim();
+      if (!name) return notify('새 카테고리 이름을 입력하세요.');
+      const same = categories.find((c) => c.name === name);
+      if (same) categoryId = same.id;
+      else {
+        categoryId = uid();
+        updateSettings({ projectCategories: [...categories, { id: categoryId, name }] });
+      }
+    }
+    const data = { title: title.trim(), track: track || null, category: categoryId, deadline: deadline || null, memo };
     if (existing) updateProject(existing.id, data);
     else addProject(data);
     onClose();
@@ -241,6 +311,29 @@ function ProjectModal({ id, onClose }: { id?: string; onClose: () => void }) {
       <div className="modal-body" style={{ paddingTop: 8 }}>
         <label className="field-label">이름</label>
         <input className="input" data-autofocus value={title} onChange={(e) => setTitle(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && !e.nativeEvent.isComposing && save()} />
+        <label className="field-label" style={{ marginTop: 12 }}>
+          카테고리
+        </label>
+        <select className="select" value={category} onChange={(e) => setCategory(e.target.value)}>
+          <option value="">미분류</option>
+          {categories.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+          <option value={NEW_CATEGORY}>+ 새 카테고리 만들기</option>
+        </select>
+        {category === NEW_CATEGORY && (
+          <input
+            className="input"
+            style={{ marginTop: 8 }}
+            autoFocus
+            placeholder="새 카테고리 이름 (예: 회사, 집, 공부)"
+            value={newCategory}
+            onChange={(e) => setNewCategory(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && !e.nativeEvent.isComposing && save()}
+          />
+        )}
         <div className="two-col" style={{ marginTop: 12, gap: 12 }}>
           <div>
             <label className="field-label">트랙</label>

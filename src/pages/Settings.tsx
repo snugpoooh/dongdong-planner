@@ -166,6 +166,9 @@ export function SettingsPage() {
           <Card kicker="Sharpen the saw" title="자기계발 영역">
             <ListEditor items={settings.sawAreas} onChange={(sawAreas) => update({ sawAreas })} addLabel="새 영역" />
           </Card>
+          <Card kicker="Projects" title="프로젝트 카테고리" hint="프로젝트를 묶는 큰 분류입니다. 카테고리를 지우면 그 안의 프로젝트는 미분류로 옮겨집니다.">
+            <ListEditor items={settings.projectCategories ?? []} onChange={(projectCategories) => update({ projectCategories })} addLabel="새 카테고리 (예: 회사, 집, 공부)" />
+          </Card>
         </div>
         <div className="stack">
           <AccountCard />
